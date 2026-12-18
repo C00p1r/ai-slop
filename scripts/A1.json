@@ -1,0 +1,40 @@
+{
+  "id": "A1",
+  "theme": "微縮廚房",
+  "budget_credits_cap": 35,
+  "video_model": "veo-lite",
+  "estimated_credits_per_shot": 10,
+  "image_model": "nano2",
+  "aspect": "9:16",
+  "title": "Tiny Kitchen Egg Toast ASMR 🍳 #shorts #miniaturecooking #asmr",
+  "description": "Miniaturized cast-iron skillet, tiny butter cube, and crispy egg toast under warm tungsten light. Pure ASMR cooking sounds, no talking.\n\n#shorts #miniaturecooking #asmr #tinyfood #satisfying",
+  "tags": [
+    "shorts",
+    "miniature cooking",
+    "tiny kitchen",
+    "asmr",
+    "satisfying",
+    "tiny food",
+    "cozy"
+  ],
+  "shots": [
+    {
+      "index": 1,
+      "role": "0-4s 極近特寫鉤子",
+      "image_prompt": "Vertical 9:16 macro photography of a miniature cast-iron skillet on a tiny wooden stove, a minuscule golden cube of butter resting in the center, warm tungsten indoor lighting, shallow depth of field, soft rim light, ultra-detailed realistic texture, cozy studio aesthetic, no text, no watermark",
+      "video_prompt": "Extreme macro close-up, the tiny cube of butter slowly melts and sizzles across the miniature cast-iron skillet, tiny glistening bubbles forming, subtle steam rising, steady tripod camera, warm tungsten glow, crisp sizzling ASMR atmosphere, no dialogue, no music"
+    },
+    {
+      "index": 2,
+      "role": "4-10s 中景核心動作",
+      "image_prompt": "Vertical 9:16 close-up shot of a miniature kitchen countertop with a tiny heated cast-iron skillet and melted butter, a delicate hand using miniature tweezers holding a tiny quail-egg sized fried egg above the pan, warm golden hour kitchen lighting, shallow depth of field, soft rim light, photorealistic macro texture, no text, no watermark",
+      "video_prompt": "Medium macro shot, a pair of delicate fingers gently places the miniature egg into the sizzling skillet with melted butter, the egg white sets quickly with crisp golden edges, gentle steam curling upward, warm cozy tungsten light, subtle camera push-in, pure cooking ASMR, no dialogue, no music"
+    },
+    {
+      "index": 3,
+      "role": "10-15s 特寫收尾與循環",
+      "image_prompt": "Vertical 9:16 macro food photography of a miniature crispy sunny-side-up egg resting on a tiny golden toasted bread slice on a ceramic saucer, wooden kitchen table, warm tungsten lighting, shallow depth of field, soft rim light, realistic breadcrumb and yolk texture, cozy aesthetic, no text, no watermark",
+      "video_prompt": "Macro close-up, a tiny wooden knife gently slices into the miniature crispy egg yolk, rich golden yolk slowly oozing over the tiny toast, warm tungsten glow, soft rim light, smooth slow motion feel, crisp gentle slicing ASMR sound, no dialogue, no music"
+    }
+  ]
+}
