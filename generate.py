@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 讀取 scripts/<ID>.json，透過 gflow-cli 依序執行:
-  1. images 階段: 免費生圖 (gflow image t2i) → clips/<ID>/frame_1.png ...
+  1. images 階段: 免費生圖 (gflow image t2i) → clips/<ID>/frame_1.(jpg|png|...)
   2. videos 階段: 通過 35 點預算熔斷檢查後，圖生影片 (gflow video i2v) → clips/<ID>/1.mp4 ...
      並將累計花費寫回 experiment_log.json 的 flow_credits_used
 
@@ -26,6 +26,8 @@ import shutil
 import subprocess
 import sys
 
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
 
 def load_json(path: str):
     with open(path, "r", encoding="utf-8") as f:
@@ -42,6 +44,14 @@ def find_log_entry(log_data: list[dict], clip_id: str) -> dict | None:
     for item in log_data:
         if item.get("id") == clip_id:
             return item
+    return None
+
+
+def find_frame_file(out_dir: str, idx: int) -> str | None:
+    for ext in IMAGE_EXTS:
+        candidate = os.path.join(out_dir, f"frame_{idx}{ext}")
+        if os.path.exists(candidate):
+            return candidate
     return None
 
 
@@ -110,7 +120,7 @@ def main() -> None:
     if args.stage in ("images", "all"):
         for shot in target_shots:
             idx = shot["index"]
-            frame_path = os.path.join(out_dir, f"frame_{idx}.png")
+            frame_path = os.path.join(out_dir, f"frame_{idx}.jpg")
             cmd = [
                 gflow_bin, "image", "t2i", shot["image_prompt"],
                 "--aspect", aspect,
@@ -120,7 +130,7 @@ def main() -> None:
             if args.project:
                 cmd.extend(["--project", args.project])
             run_cmd(cmd, args.dry_run)
-        print(f"生圖階段完成，請先檢查 {out_dir}\\frame_*.png 構圖與材質。")
+        print(f"生圖階段完成，請先檢查 {out_dir}\\frame_*.* 構圖與材質。")
 
     # 階段 2: 預算熔斷檢查 + 圖生影片
     if args.stage in ("videos", "all"):
@@ -139,12 +149,18 @@ def main() -> None:
 
         for shot in target_shots:
             idx = shot["index"]
-            frame_path = os.path.join(out_dir, f"frame_{idx}.png")
-            video_path = os.path.join(out_dir, f"{idx}.mp4")
-            if not args.dry_run and not os.path.exists(frame_path):
-                print(f"錯誤: 找不到首幀圖 {frame_path}，請先跑 --stage images", file=sys.stderr)
-                sys.exit(1)
+            frame_path = find_frame_file(out_dir, idx)
+            if not frame_path:
+                if args.dry_run:
+                    frame_path = os.path.join(out_dir, f"frame_{idx}.jpg")
+                else:
+                    print(
+                        f"錯誤: 找不到首幀圖 {out_dir}\\frame_{idx}.({', '.join(IMAGE_EXTS)})，請先跑 --stage images",
+                        file=sys.stderr,
+                    )
+                    sys.exit(1)
 
+            video_path = os.path.join(out_dir, f"{idx}.mp4")
             cmd = [
                 gflow_bin, "video", "i2v", frame_path, shot["video_prompt"],
                 "--aspect", aspect,
