@@ -1,13 +1,13 @@
 {
   "id": "A2",
-  "theme": "酥炸千層麵塊（真實步驟＋意外反差）",
+  "theme": "酥炸千層麵塊（固定90°頂拍＋深鍋油炸）",
   "budget_credits_cap": 35,
   "video_model": "veo-lite",
   "estimated_credits_per_shot": 10,
   "image_model": "nano2",
   "aspect": "9:16",
   "title": "would you eat deep-fried lasagna? #asmr #cooking #shorts",
-  "description": "Chilled square lasagna slice coated in jagged coarse Panko breadcrumbs, flash-fried until blistered and crunchy, then cut open for the ultimate cheese pull. Pure cooking ASMR, no talking.\n\n#asmr #cooking #shorts #friedlasagna #crispy #cheesepull #foodporn",
+  "description": "Chilled square lasagna block coated in coarse jagged Panko breadcrumbs, deep-fried in a heavy steel pot until crisp and blistered, then sliced open overhead. Pure cooking ASMR, no talking.\n\n#asmr #cooking #shorts #friedlasagna #crispy #cheesepull",
   "tags": [
     "shorts",
     "asmr",
@@ -21,21 +21,21 @@
   "shots": [
     {
       "index": 1,
-      "role": "0-4s 反差製作鉤子（居然拿整塊千層麵去裹粉！）",
-      "image_prompt": "Vertical 9:16 realistic overhead 45-degree smartphone food photography, hands wearing matte black nitrile gloves holding a thick chilled square-cut slice of layered bolognese lasagna showing distinct pasta sheets, rich red meat sauce, and white mozzarella layers, hovering right above a stainless steel bowl filled with coarse jagged Panko breadcrumbs on a dark end-grain butcher block cutting board, rough irregular uneven corners NOT round NOT smooth patty, harsh natural side light, minimal bokeh, authentic raw kitchen reel look, no text, no watermark",
-      "video_prompt": "Realistic handheld close-up shot, hands in matte black nitrile gloves drop the thick square layered lasagna block into the bowl of coarse jagged Panko breadcrumbs, firmly pressing rough uneven flaky crumbs onto every craggy edge and corner until heavily coated with irregular bumpy texture, natural side lighting, crisp dry rustling breading ASMR sound, no dialogue, no music"
+      "role": "0-4s 裹粗粉（90°正上方固定鏡位）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph directly overhead, dark end-grain butcher block cutting board filling the background, a rectangular stainless steel breading tray holding coarse uneven jagged Panko breadcrumbs with stray crumbs scattered on the wood, hands wearing matte black nitrile gloves resting on a thick chilled square-cut layered lasagna block with visible pasta sheets, red meat sauce, and white mozzarella edges, irregular sharp-cornered square shape NOT round NOT smooth, flat natural overhead kitchen lighting, sharp edge-to-edge focus, raw unedited cooking video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera, zero camera movement, no angle change, hands in matte black nitrile gloves firmly press and coat the thick irregular square lasagna block in coarse jagged Panko breadcrumbs inside the stainless steel tray, uneven flaky crumbs sticking across every craggy corner and edge while stray crumbs scatter slightly on the dark wood board, flat natural overhead lighting, crisp dry rustling breading ASMR sound, no dialogue, no music"
     },
     {
       "index": 2,
-      "role": "4-8s 高溫油炸變身（劇烈起泡酥化）",
-      "image_prompt": "Vertical 9:16 realistic close-up smartphone food photography, a heavy dark cast-iron skillet filled with shimmering hot golden frying oil on a stove, a metal slotted spoon held by a hand in a matte black nitrile glove lowering a thick rough rectangular Panko-crusted lasagna block into the oil, jagged irregular bumpy crust NOT round, vigorous tiny frying bubbles forming around the edges, crisp natural side lighting, glistening oil sheen, minimal bokeh, authentic cooking reel look, no text, no watermark",
-      "video_prompt": "Close-up realistic shot, the thick irregular rectangular breaded lasagna block slides into the roaring hot oil, immediately erupting in vigorous sizzling golden bubbles as the jagged craggy Panko crust turns deep blistered golden-brown, faint steam rising, steady natural kitchen lighting, loud crisp deep-frying sizzle ASMR audio, no dialogue, no music"
+      "role": "4-8s 深鍋高溫油炸（90°正上方固定鏡位）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph looking straight down into a deep heavy-bottomed stainless steel stockpot filled with deep clear golden frying oil on a stovetop, a long-handled metal wire spider strainer held by a gloved hand in matte black nitrile lowering a thick rough irregular rectangular Panko-crusted lasagna block halfway into the deep oil, jagged uneven bumpy crust NOT round, vigorous fine frying bubbles circling the submerged edges, minor oil splatters around the dark stove rim, flat natural overhead kitchen lighting, sharp edge-to-edge focus, raw unedited cooking video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera straight above the deep stainless steel pot, zero camera movement, no angle change, the metal wire spider strainer gently releases the thick irregular rectangular breaded lasagna block completely into the deep hot oil, immediately erupting into rapid sizzling golden bubbles as the jagged craggy Panko crust turns deep crispy golden-brown, light wisps of steam passing briefly across the pot, flat natural overhead lighting, loud steady deep-frying sizzle ASMR audio, no dialogue, no music"
     },
     {
       "index": 3,
-      "role": "8-12s 切開爆漿拉絲收尾（酥脆＋千層剖面）",
-      "image_prompt": "Vertical 9:16 realistic overhead 45-degree smartphone food photography, a freshly deep-fried rectangular lasagna block resting on a dark end-grain butcher block cutting board, rough irregular jagged blistered golden-brown Panko crust with craggy crunchy shards NOT round NOT smooth, hands wearing matte black nitrile gloves holding a chef knife right across the center ready to slice, small white ceramic ramekin of glossy red marinara sauce beside it, harsh natural side light, glistening oil sheen, minimal bokeh, food fills 65 percent of frame, no text, no watermark",
-      "video_prompt": "Close-up realistic handheld shot, the chef knife saws straight down through the jagged ultra-crispy golden fried lasagna block with a loud shattering crunch, then hands in matte black nitrile gloves pull the two rough halves apart revealing steaming distinct lasagna layers, rich red meat sauce, and thick gooey melted mozzarella cheese stretching in dramatic strings, dark butcher block below, crisp crunchy cut and cheese pull ASMR audio, no dialogue, no music"
+      "role": "8-12s 一刀切開與拉絲（90°正上方固定鏡位）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph directly overhead, the exact same dark end-grain butcher block cutting board filling the background, one freshly deep-fried thick rectangular lasagna block centered in the frame with rough irregular jagged blistered golden-brown Panko crust and crunchy shards, scattered crumbs on the wood, small white ramekin of red marinara sauce in the upper corner, matte black nitrile gloved hands holding a clean stainless steel chef knife poised directly across the middle of the block, NOT round NOT smooth, flat natural overhead kitchen lighting, sharp edge-to-edge focus, raw unedited cooking video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, the stainless steel chef knife presses firmly straight down through the center of the irregular jagged golden-brown fried lasagna block with a loud crisp shattering crunch, then matte black nitrile gloved hands slowly pull the two rough rectangular halves apart horizontally revealing steaming distinct pasta sheets, red meat sauce, and thick melted mozzarella cheese stretching cleanly between the halves, flat natural overhead lighting, crisp crunchy slice and soft cheese stretch ASMR audio, no dialogue, no music"
     }
   ]
 }
