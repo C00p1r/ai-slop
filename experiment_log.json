@@ -2,10 +2,10 @@
   {
     "id": "A1",
     "theme": "微縮廚房",
-    "status": "planned",
+    "status": "uploaded_private",
     "flow_credits_used": 30,
-    "publish_date": "",
-    "video_id": "",
+    "publish_date": "2026-12-19",
+    "video_id": "1u6X2aiVe8I",
     "metrics_48h": {
       "views": null,
       "viewed_vs_swiped_pct": null,
@@ -13,7 +13,7 @@
       "likes": null,
       "comments": null
     },
-    "human_note": ""
+    "human_note": "經 qa-vision (gemini-3.5-flash-lite) 篩選後拼接 3 鏡 (1: 0.5-4.0s, 2: 0.2-3.0s 避開 4.5s 第二顆蛋黃, 3: 2.0-5.5s 避開 6.5s 倒帶與反重力)，9.80s，改配純 BGM (-14 LUFS + 1.2s 淡出 + 0.5s 畫面淡出)。已上傳私人影片，待 Studio 確認 Content ID 後轉公開。"
   },
   {
     "id": "A2",
@@ -46,5 +46,21 @@
       "comments": null
     },
     "human_note": "7鏡無瑕疵（移除打蛋鏡），改配純 BGM (assests/森の小さなレストラン.m4a, -14 LUFS + 1.2s 淡出)，結尾 0.7x 展示與 0.5s 淡出。已上傳私人影片，待 Studio 確認 Content ID / BGM 狀態後轉公開。"
+  },
+  {
+    "id": "A3",
+    "theme": "鏡面咖啡提拉米蘇球（暖光 4 鏡一次到位）",
+    "status": "uploaded_private",
+    "flow_credits_used": 40,
+    "publish_date": "2026-12-19",
+    "video_id": "6TUrZJUXSFE",
+    "metrics_48h": {
+      "views": null,
+      "viewed_vs_swiped_pct": null,
+      "avg_view_pct": null,
+      "likes": null,
+      "comments": null
+    },
+    "human_note": "依 SCRIPT_GUIDE.md + QA_RUBRIC.md 以 frame_1.jpg 為唯一錨點跑 gflow image i2i，並經 qa-vision --mode continuity (10/10) 與 timeline (10, 9, 10, 9) 全數一次通過，僅耗 40 點。13.20s，純 BGM (-14 LUFS + 1.2s 淡出)，結尾 0.7x 放慢 + 0.5s 淡出。已上傳私人影片，待 Studio 確認 Content ID 後轉公開。"
   }
 ]

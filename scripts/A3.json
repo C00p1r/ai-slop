@@ -1,0 +1,77 @@
+{
+  "id": "A3",
+  "theme": "鏡面咖啡提拉米蘇球",
+  "budget_credits_cap": 50,
+  "video_model": "veo-lite",
+  "estimated_credits_per_shot": 10,
+  "image_model": "nano2",
+  "aspect": "9:16",
+  "project_id": "f4639920-087b-4859-b3aa-59252838bf63",
+  "anchor_frame_uuid": "ee828e51-e382-4de6-a827-b2ed5d70769e",
+  "bgm_path": "assests/森の小さなレストラン [oC2HvHKDjeU] (8s–1m00s).m4a",
+  "title": "Glossy Espresso Tiramisu Ball 🍮 #shorts #tiramisu #satisfying",
+  "description": "One silky round mascarpone tiramisu ball from glossy espresso pour to velvety cream drizzle, cocoa dusting, and soft spoon slice in warm cafe light.
+
+#shorts #tiramisu #japanesedessert #satisfying #dessertpour",
+  "tags": [
+    "shorts",
+    "tiramisu",
+    "japanese dessert",
+    "dessert pour",
+    "satisfying",
+    "espresso",
+    "cozy cafe"
+  ],
+  "visual_bible": {
+    "hero_subject": "a single smooth round white mascarpone tiramisu dome (transforming sequentially: plain white dome -> glossy dark espresso cocoa coated dome -> white cream drizzled dome -> cocoa powder dusted dome -> cleanly sliced dome)",
+    "surface_and_props": "the exact same matte cream ceramic flat plate (plain unpatterned rim) on the exact same warm pale natural oak wood table with horizontal grain from frame_1.jpg",
+    "lighting_and_tone": "the exact same warm natural afternoon cafe daylight from the side window with soft shadows from frame_1.jpg",
+    "camera_base": "the exact same 50-degree high angle, centered framing, tripod locked"
+  },
+  "shots": [
+    {
+      "index": 1,
+      "role": "0-2.5s 鉤子：淋深咖啡鏡面醬",
+      "action_zh": "深咖啡可可醬從玻璃壺口傾下，零停留滑過白色提拉米蘇圓球",
+      "image_file": "clips/A3/frame_1.jpg",
+      "video_file": "clips/A3/1.mp4",
+      "video_prompt": "Locked static camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse. Dark glossy espresso cocoa sauce pours smoothly and continuously from the pitcher spout onto the center of the round white mascarpone dome, gliding effortlessly down the curved sides in a sleek mirror-like coat with zero hesitation or pooling at the top."
+    },
+    {
+      "index": 2,
+      "role": "2.5-5.0s 雙色層次：濃白馬斯卡彭鮮奶油滑落",
+      "action_zh": "濃郁雪白鮮奶油從玻璃壺傾下，覆蓋已淋滿咖啡醬的提拉米蘇圓球",
+      "image_file": "clips/A3/frame_2_v2.jpg",
+      "video_file": "clips/A3/2_v2.mp4",
+      "image_prompt": "Keep the exact same pale natural wood table, matte cream ceramic plate, lighting, camera angle, and composition from the reference image. The round tiramisu dome is now completely coated in smooth glossy dark espresso cocoa sauce with shiny pools around its base on the same plate. Replace the dark sauce in the same small glass pitcher spout entering from the top edge with thick silky glossy white mascarpone cream poised to pour.",
+      "video_prompt": "Locked static camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse. Thick silky white cream pours in one continuous smooth ribbon from the pitcher spout straight onto the glossy dark espresso dome, cascading evenly down the curved sides with no pooling or stalling."
+    },
+    {
+      "index": 3,
+      "role": "5.0-7.5s 質感轉換：細篩撒下柔滑可可粉",
+      "action_zh": "不鏽鋼細篩在圓球上方輕撒細緻可可粉，形成絨面質感",
+      "image_file": "clips/A3/frame_3_v2.jpg",
+      "video_file": "clips/A3/3_v2.mp4",
+      "image_prompt": "Keep the exact same pale natural wood table, matte cream ceramic plate, lighting, camera angle, and composition from the reference image. The round tiramisu dome is now smoothly coated in glossy espresso cocoa sauce with white mascarpone cream ribbons draped over its curved sides on the same plate. Replace the glass pitcher at the top edge with a small fine stainless steel mesh sifter lightly dusted with dark cocoa powder poised above the center of the dome.",
+      "video_prompt": "Locked static camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse. The small fine mesh sifter taps gently from above, showering a soft steady veil of fine cocoa powder downward onto the round tiramisu dome, softly coating the glossy curved surface."
+    },
+    {
+      "index": 4,
+      "role": "7.5-10.0s 核心動作：銀匙垂直輕壓切開圓球",
+      "action_zh": "霧面銀色小湯匙垂直輕壓切開柔滑提拉米蘇圓球到底",
+      "image_file": "clips/A3/frame_4_v2.jpg",
+      "video_file": "clips/A3/4_v2.mp4",
+      "image_prompt": "Keep the exact same pale natural wood table, matte cream ceramic plate, lighting, camera angle, and composition from the reference image. The round tiramisu dome on the same plate is now coated in glossy espresso sauce with white cream swirls and a light velvety dusting of dark cocoa powder. Remove the pitcher and position a clean minimalist brushed silver dessert spoon entering from the upper right, poised gently against the top center of the dome ready to press down.",
+      "video_prompt": "Locked static camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse. The brushed silver dessert spoon presses steadily downward in one smooth motion through the soft bouncy tiramisu dome, parting it cleanly to reveal a silky creamy mascarpone interior."
+    },
+    {
+      "index": 5,
+      "role": "10.0-13.5s 收尾展示：舀起滑順微流心一口",
+      "action_zh": "銀匙緩緩舀起一小口滑順軟嫩的提拉米蘇內芯呈現拉絲感",
+      "image_file": "clips/A3/frame_5_v2.jpg",
+      "video_file": "clips/A3/5_v2.mp4",
+      "image_prompt": "Keep the exact same pale natural wood table, matte cream ceramic plate, lighting, camera angle, and composition from the reference image. The same cocoa-dusted espresso tiramisu dome on the same plate is now cleanly cut open in the center, revealing its soft silky white mascarpone cream interior and dark espresso sponge base. A brushed silver dessert spoon rests cleanly inside the cut opening, lifting a smooth spoonful slightly above the dome.",
+      "video_prompt": "Locked static camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse. The brushed silver dessert spoon gently lifts a smooth soft spoonful of creamy mascarpone tiramisu slightly upward out of the cut dome, revealing the silky soft texture and subtle glossy espresso sheen before pausing calmly."
+    }
+  ]
+}

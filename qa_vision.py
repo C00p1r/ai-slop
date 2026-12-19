@@ -1,28 +1,14 @@
 #!/usr/bin/env python3
 """
-qa_vision.py - AI Shorts (ai-slop) 視覺品管腳本（Gemini Flash API 免費層適用）
+qa_vision.py - AI Shorts (ai-slop) 視覺品質與連貫性品管腳本（Gemini Flash API 免費層適用）
 
-用途：
-  1. 檢查 gflow 生成的單張參考圖 (frame_*.jpg)，確認構圖/道具沒壞掉再花 Flow 額度生影片。
-  2. 檢查 ffmpeg 轉出的 4×4 fps=2 時間軸拼貼圖 (*_timeline.jpg，每格 0.5 秒)，
-     抓出穿幫、重複動作（例如連打兩顆蛋、多出蛋黃）、手部變形，並回傳建議裁切區間 (start_s / end_s)。
-
-安裝需求：
-  pip install -U google-genai pydantic
-
-環境變數設定（二選一）：
-  1. 建立 ai-slop/.env（記得確認 .gitignore 包含 .env），內容：GEMINI_API_KEY=你的_AI_Studio_免費_API_Key
-  2. 或直接設環境變數（Windows PowerShell）：$env:GEMINI_API_KEY = "你的_AI_Studio_免費_API_Key"
-
-使用範例：
-  # 單張時間軸檢查（預設 gemini-3.5-flash-lite，免費層 15 RPM、速度快不易逾時）
-  python qa_vision.py clips/A2_v2/shot4_v2_timeline.jpg --action "單次打一顆蛋進鋼盆"
-
-  # 批次檢查並輸出 JSON 報告（預設每張間隔 5 秒，符合 Free Tier 15 RPM）
-  python qa_vision.py clips/A2_v2/shot4_v2_timeline.jpg clips/A2_v2/shot5b_timeline.jpg clips/A2_v2/shot5c_timeline.jpg --out clips/A2_v2/qa_report.json
-
-  # 檢查單張參考圖（nano2 frame）
-  python qa_vision.py clips/A2_v2/frame_5b.jpg --mode frame --action "俯拍 55 度，將抹茶麵糊倒入長條烤模"
+支援三種模式：
+  1. --mode continuity：一次傳入所有靜態參考圖（frame_1..N.jpg），搭配 --script 讀取 visual_bible，
+     檢查「像不像同一部影片」（單一主角、桌面/盤子、光線方向與色溫、視角比例、單張瑕疵），
+     並強制輸出每張圖的客觀畫面描述（shot_descriptions），避免把 prompt 誤認成實際成品。
+  2. --mode frame：檢查單張靜態參考圖 (frame_*.jpg)，確認構圖/道具沒壞掉並輸出客觀描述。
+  3. --mode timeline（預設）：檢查 4×4 fps=2 時間軸拼貼圖 (*_timeline.jpg，每格 0.5 秒)，
+     抓出穿幫、重複動作、物件增生，並回傳建議裁切區間 (best_start_s / best_end_s)。
 """
 
 from __future__ import annotations
@@ -58,6 +44,10 @@ class TileIssue(BaseModel):
 
 class QAResult(BaseModel):
     file: str = Field(default="", description="檔案路徑")
+    observed_scene: str = Field(
+        default="",
+        description="純客觀逐項描述圖片中實際看到的內容（甜點完整/切開、表面顏色、實際道具如壺/篩/湯匙、桌面與盤子顏色；嚴禁腦補 prompt）",
+    )
     verdict: Literal["PASS", "TRIM", "REJECT"] = Field(
         description="PASS=整體可用；TRIM=有局部瑕疵但可裁切出乾淨片段；REJECT=嚴重穿幫或物理錯誤建議整段捨棄"
     )
@@ -73,6 +63,46 @@ class QAResult(BaseModel):
     summary: str = Field(description="1-2 句繁體中文品管結論與建議")
 
 
+class ShotObservation(BaseModel):
+    shot_index: int = Field(description="1-based 鏡頭編號")
+    observed_scene: str = Field(
+        description="純客觀描述這張圖實際看到的內容：甜點狀態（完整/已淋醬/撒粉/切開）、手中或畫面頂部的道具（玻璃壺/篩子/湯匙/無）、桌面與盤子顏色"
+    )
+
+
+class ContinuityCheck(BaseModel):
+    dimension: Literal[
+        "hero_continuity",
+        "surface_and_props",
+        "lighting_and_tone",
+        "scale_and_angle",
+        "image_quality",
+    ] = Field(description="檢驗維度")
+    status: Literal["MATCH", "MISMATCH"] = Field(description="是否符合連貫性要求")
+    affected_shots: List[int] = Field(
+        default_factory=list, description="出問題的鏡頭編號（1-based）"
+    )
+    note: str = Field(description="具體說明差異點或合格原因（繁體中文）")
+
+
+class ContinuityResult(BaseModel):
+    files: List[str] = Field(default_factory=list, description="檢驗的檔案清單")
+    shot_descriptions: List[ShotObservation] = Field(
+        default_factory=list, description="每張圖的客觀畫面描述"
+    )
+    verdict: Literal["PASS", "REJECT"] = Field(
+        description="PASS=全部像同一部影片且無明顯瑕疵；REJECT=有跨鏡頭不連貫或嚴重瑕疵，必須重抽"
+    )
+    score: int = Field(ge=1, le=10, description="1-10 整體連貫與品質評分")
+    checks: List[ContinuityCheck] = Field(
+        default_factory=list, description="5 項標準檢查結果"
+    )
+    regenerate_shots: List[int] = Field(
+        default_factory=list, description="建議免費重抽的鏡頭編號（1-based）"
+    )
+    summary: str = Field(description="2-3 句繁體中文總結與修正建議")
+
+
 TIMELINE_PROMPT_TEMPLATE = """你是 AI 烘焙/料理短影音（YouTube Shorts, 9:16）的嚴格視覺品管員。
 這是一張由 ffmpeg `fps=2,tile=4x4` 產生的 **4×4 時間軸拼貼圖**：
 - 閱讀順序：**由左至右、由上而下**，共 16 格（Tile 1 ~ Tile 16）。
@@ -84,17 +114,17 @@ TIMELINE_PROMPT_TEMPLATE = """你是 AI 烘焙/料理短影音（YouTube Shorts,
 
 預期動作描述：{action}
 
-請仔細**逐格檢查**以下項目，不要放過細微穿幫：
-1. **數量異常 / 物件憑空增生**：例如盆中蛋黃數量從 7 顆變成 8 顆、又多出第二顆、烤模或碗數量突然改變。
-2. **動作重複 / 倒帶重置**：例如「應該只打一顆蛋」卻打兩次；倒完麵糊又憑空退回倒之前。
-3. **手部、手套、餐具穿幫**：多手指、手指融合、手套換色或消失、碗穿過桌面。
-4. **物理合理性**：液體/麵糊方向違反重力、蒸氣或火焰形狀異常。
-5. **鏡頭穩定性**：有無不需要的突然跳鏡或劇烈變形。
+請先在 `observed_scene` **純客觀描述實際畫面內容**（不要腦補預期動作），再仔細逐格檢查：
+1. **數量異常 / 物件憑空增生**
+2. **動作重複 / 倒帶重置**
+3. **手部、手套、餐具穿幫**
+4. **物理合理性**
+5. **鏡頭穩定性**
 
 判定標準：
-- 如果「預期核心動作本身」出現嚴重錯誤（例如打蛋多出蛋黃且畫面一直停留在錯誤狀態），請給 `REJECT`。
-- 如果前後有穿幫、但中間有 **連續至少 1.5 秒** 完全乾淨且動作自然的區間，請給 `TRIM`，並精確填寫 `best_start_s` 和 `best_end_s`。
-- 如果整體都流暢自然，請給 `PASS`，並填寫最精華的 `best_start_s` 和 `best_end_s`（建議 1.8~3.0 秒）。
+- 核心動作嚴重錯誤 → `REJECT`。
+- 局部瑕疵但有 **連續至少 1.5 秒** 乾淨片段 → `TRIM`，填 `best_start_s` / `best_end_s`。
+- 整體流暢自然 → `PASS`，填最精華的 `best_start_s` / `best_end_s`（建議 1.8~3.0 秒）。
 
 請以 JSON 格式輸出結果，所有文字使用繁體中文。"""
 
@@ -103,17 +133,32 @@ FRAME_PROMPT_TEMPLATE = """你是 AI 烘焙/料理短影音（YouTube Shorts, 9:
 
 預期畫面描述：{action}
 
-請檢查：
-1. 構圖、視角與主體是否符合預期。
+請務必先在 `observed_scene` **純客觀描述你實際看到的畫面**（絕對不可照抄預期描述！要寫清楚：甜點是完整還是切開、表面顏色、有哪些實際道具如玻璃壺/細篩/湯匙/無、桌面與盤子材質顏色），再檢查：
+1. 實際畫面是否與預期描述相符（不符請直接給 `REJECT`）。
 2. 是否有明顯 AI 瑕疵（手部/手指變形、器皿融化或懸空、多餘物件、亂碼文字/浮水印）。
-3. 光線、質感與背景一致性是否適合直接丟進 veo 做圖生影片。
-
-判定標準：
-- `PASS`：可直接使用。
-- `TRIM`：有輕微瑕疵但尚可考慮使用（請說明風險）。
-- `REJECT`：建議重生成參考圖，不要浪費影片額度。
+3. 光線與質感是否適合直接丟進 veo 做圖生影片。
 
 請以 JSON 格式輸出結果（best_start_s / best_end_s 填 null），所有文字使用繁體中文。"""
+
+CONTINUITY_PROMPT_TEMPLATE = """你是 AI 短影音（YouTube Shorts, 9:16）的**跨鏡頭連貫性導演兼品管員**。
+接下來我會依序傳入同一部影片的 **{count} 張靜態參考圖**（Shot 1 ~ Shot {count}）。
+{bible_block}
+
+**第一步（最重要）**：請先在 `shot_descriptions` **純客觀逐張寫出每一張圖實際看到什麼**（甜點狀態：完整/已淋醬/撒粉/切開；道具：玻璃壺/細篩/湯匙/無；桌面與盤子顏色），絕不腦補！
+
+**第二步**：嚴格判斷這 {count} 張圖拼起來像不像「同一部影片、同一個主角、同一間店、同一個下午拍出來的」？
+請依以下 5 個優先維度逐項給出 `MATCH` 或 `MISMATCH`：
+1. `hero_continuity`（主題與單一主角一致）：全部鏡頭是不是明顯在拍同一個甜點／主角，且狀態演進合理（不可出現兩張重複都是淋醬或無故倒退）？
+2. `surface_and_props`（桌面、盤子與道具一致）：桌面材質、木紋顏色、盤子顏色/形狀/邊緣花紋、器具風格是否統一？
+3. `lighting_and_tone`（光線方向與色溫一致）：主光方向、陰影方向與色溫是否統一？
+4. `scale_and_angle`（構圖比例與視角一致）：主角相對大小、俯拍角度是否合理銜接？
+5. `image_quality`（單張畫面 AI 瑕疵）：有無手部變形、器皿懸空/融化、亂碼文字或浮水印？
+
+判定標準：
+- 只要 `hero_continuity`、`surface_and_props` 或 `lighting_and_tone` 有任一項 `MISMATCH`，整體 `verdict` **必須為 `REJECT`**。
+- 5 項全部 `MATCH` 才給 `PASS`。
+
+請以 JSON 格式輸出結果，所有文字使用繁體中文。"""
 
 
 def load_dotenv_fallback() -> None:
@@ -155,13 +200,71 @@ def expand_inputs(raw_inputs: List[str]) -> List[Path]:
     return paths
 
 
+def load_script_bible(script_path: str) -> str:
+    if not script_path:
+        return ""
+    p = Path(script_path)
+    if not p.is_file():
+        print(f"[警告] 找不到腳本檔案：{script_path}，將不帶入 visual_bible", file=sys.stderr)
+        return ""
+    data = json.loads(p.read_text(encoding="utf-8"))
+    theme = data.get("theme", "")
+    bible = data.get("visual_bible")
+    lines = []
+    if theme:
+        lines.append(f"影片主題：{theme}")
+    if isinstance(bible, dict) and bible:
+        lines.append("視覺鎖定基準（Visual Bible）：")
+        for k, v in bible.items():
+            lines.append(f"- {k}: {v}")
+    return "\n".join(lines)
+
+
+def _generate_with_retry(
+    client: genai.Client,
+    model: str,
+    contents: list,
+    config: types.GenerateContentConfig,
+    label: str,
+    max_retries: int = 3,
+) -> str:
+    last_err: Optional[Exception] = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=config,
+            )
+            return response.text
+        except Exception as exc:
+            last_err = exc
+            msg = str(exc)
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
+                wait_s = 15 * attempt
+                print(
+                    f"[限流] {label} 觸發 429，等待 {wait_s}s 後重試 ({attempt}/{max_retries})...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+            elif attempt < max_retries:
+                wait_s = 4 * attempt
+                print(
+                    f"[重試] {label} 失敗：{exc}，等待 {wait_s}s...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_s)
+            else:
+                break
+    raise RuntimeError(f"檢查 {label} 失敗：{last_err}")
+
+
 def inspect_image(
     client: genai.Client,
     image_path: Path,
     model: str,
     mode: str,
     action: str,
-    max_retries: int = 3,
 ) -> QAResult:
     image_bytes = image_path.read_bytes()
     mime_type = guess_mime_type(image_path)
@@ -173,44 +276,46 @@ def inspect_image(
         types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
         prompt,
     ]
-    # 不設 temperature，以相容 gemini-3.8-flash 等不支援自訂取樣參數的模型
     config = types.GenerateContentConfig(
         response_mime_type="application/json",
         response_schema=QAResult,
     )
+    text = _generate_with_retry(client, model, contents, config, image_path.name)
+    result = QAResult.model_validate_json(text)
+    result.file = str(image_path)
+    return result
 
-    last_err: Optional[Exception] = None
-    for attempt in range(1, max_retries + 1):
-        try:
-            response = client.models.generate_content(
-                model=model,
-                contents=contents,
-                config=config,
-            )
-            result = QAResult.model_validate_json(response.text)
-            result.file = str(image_path)
-            return result
-        except Exception as exc:
-            last_err = exc
-            msg = str(exc)
-            if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "quota" in msg.lower():
-                wait_s = 15 * attempt
-                print(
-                    f"[限流] {image_path.name} 觸發 429，等待 {wait_s}s 後重試 ({attempt}/{max_retries})...",
-                    file=sys.stderr,
-                )
-                time.sleep(wait_s)
-            elif attempt < max_retries:
-                wait_s = 4 * attempt
-                print(
-                    f"[重試] {image_path.name} 失敗：{exc}，等待 {wait_s}s...",
-                    file=sys.stderr,
-                )
-                time.sleep(wait_s)
-            else:
-                break
 
-    raise RuntimeError(f"檢查 {image_path} 失敗：{last_err}")
+def inspect_continuity(
+    client: genai.Client,
+    image_paths: List[Path],
+    model: str,
+    script_path: str,
+) -> ContinuityResult:
+    bible_block = load_script_bible(script_path)
+    prompt = CONTINUITY_PROMPT_TEMPLATE.format(
+        count=len(image_paths),
+        bible_block=bible_block or "（未指定 visual_bible，請直接比較各張圖之間是否像同一部影片）",
+    )
+
+    contents: list = []
+    for idx, p in enumerate(image_paths, start=1):
+        contents.append(f"Shot {idx} ({p.name}):")
+        contents.append(
+            types.Part.from_bytes(data=p.read_bytes(), mime_type=guess_mime_type(p))
+        )
+    contents.append(prompt)
+
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=ContinuityResult,
+    )
+    text = _generate_with_retry(
+        client, model, contents, config, f"continuity({len(image_paths)} frames)"
+    )
+    result = ContinuityResult.model_validate_json(text)
+    result.files = [str(p) for p in image_paths]
+    return result
 
 
 def print_human_report(res: QAResult) -> None:
@@ -218,6 +323,8 @@ def print_human_report(res: QAResult) -> None:
     if res.best_start_s is not None and res.best_end_s is not None:
         window = f" | 建議片段：{res.best_start_s:.1f}s -> {res.best_end_s:.1f}s"
     print(f"\n[{res.verdict}] {res.file} (評分: {res.score}/10){window}")
+    if res.observed_scene:
+        print(f"  實際畫面：{res.observed_scene}")
     print(f"  結論：{res.summary}")
     if res.issues:
         print("  問題：")
@@ -229,23 +336,42 @@ def print_human_report(res: QAResult) -> None:
             print(f"    - Tile {ti.tile_index} ({ti.time_range_s}): {ti.issue}")
 
 
+def print_continuity_report(res: ContinuityResult) -> None:
+    print(f"\n[{res.verdict}] 跨鏡頭連貫性檢驗 ({len(res.files)} 張) | 評分: {res.score}/10")
+    if res.shot_descriptions:
+        print("  實際畫面逐張描述：")
+        for obs in res.shot_descriptions:
+            print(f"    - Shot {obs.shot_index}: {obs.observed_scene}")
+    print(f"  結論：{res.summary}")
+    if res.regenerate_shots:
+        print(f"  建議重抽鏡頭：Shot {', '.join(map(str, res.regenerate_shots))}")
+    for c in res.checks:
+        shots = f" (Shot {', '.join(map(str, c.affected_shots))})" if c.affected_shots else ""
+        print(f"  - [{c.status}] {c.dimension}{shots}: {c.note}")
+
+
 def main() -> None:
     load_dotenv_fallback()
 
     parser = argparse.ArgumentParser(
-        description="使用 Gemini Flash API（免費層可用）檢查 AI Shorts 圖片與 4x4 時間軸"
+        description="使用 Gemini Flash API（免費層可用）檢查 AI Shorts 圖片連貫性與 4x4 時間軸"
     )
-    parser.add_argument("images", nargs="+", help="圖片路徑或萬用字元（例如 clips/A2_v2/*_timeline.jpg）")
+    parser.add_argument("images", nargs="+", help="圖片路徑或萬用字元")
     parser.add_argument(
         "--mode",
-        choices=["timeline", "frame"],
+        choices=["timeline", "frame", "continuity"],
         default="timeline",
-        help="timeline=4x4 fps=2 時間軸拼貼圖（預設）；frame=單張參考圖",
+        help="continuity=跨鏡頭連貫性檢查（多張 frame 一起看）；frame=單張參考圖；timeline=4x4 時間軸（預設）",
     )
     parser.add_argument(
         "--action",
         default="",
-        help="該鏡頭的預期動作描述（例如：單次打蛋入鋼盆、抹茶麵糊倒入長條模）",
+        help="該鏡頭的預期動作描述（timeline/frame 模式用）",
+    )
+    parser.add_argument(
+        "--script",
+        default="",
+        help="腳本 JSON 路徑（continuity 模式可選填，自動讀取 visual_bible）",
     )
     parser.add_argument(
         "--model",
@@ -261,7 +387,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         default="",
-        help="選擇性輸出 JSON 報告路徑（例如 clips/A2_v2/qa_report.json）",
+        help="選擇性輸出 JSON 報告路徑",
     )
     args = parser.parse_args()
 
@@ -282,8 +408,22 @@ def main() -> None:
         sys.exit(1)
 
     client = genai.Client(api_key=api_key)
-    results: List[QAResult] = []
 
+    if args.mode == "continuity":
+        print(f"正在進行跨鏡頭連貫性檢查 ({len(image_paths)} 張, model={args.model})...")
+        cres = inspect_continuity(client, image_paths, args.model, args.script)
+        print_continuity_report(cres)
+        if args.out:
+            out_path = Path(args.out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(
+                json.dumps(cres.model_dump(), ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            print(f"\n已儲存 JSON 報告：{out_path}")
+        return
+
+    results: List[QAResult] = []
     for idx, path in enumerate(image_paths):
         if idx > 0 and args.sleep > 0:
             time.sleep(args.sleep)
