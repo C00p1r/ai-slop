@@ -2,8 +2,9 @@
 """
 合成 Shorts 影片：統一縮放裁切為 1080x1920、30fps、H.264 + AAC。
 
-功能改進:
-- 自動偵測 clips/<ID>/ 下的 1.mp4, 2.mp4, 3.mp4... (按數字排序，不寫死 3 段)
+功能:
+- 自動偵測 clips/<ID>/ 下的 1.mp4, 2.mp4, ... (按數字排序，不限段數)
+- 支援 --trim-sec N（或讀取 scripts/<ID>.json 的 clip_trim_sec），自動裁取每段前 N 秒做快剪
 - 音軌處理:
   - 預設保留各片段原音軌 (適合 Flow 生成的原生 ASMR 音效)；若某段沒有音軌則自動補對應長度的靜音
   - 若存在 audio.mp3 且加上 --audio-mode replace，則完全替換成 audio.mp3
@@ -12,9 +13,9 @@
   加上 --upload 則直接呼叫該 CLI 上傳 (預設 --privacy private 與 --synthetic-media true)
 
 用法:
-  python stitch.py clips/A1
-  python stitch.py clips/A1 --audio-mode mix
-  python stitch.py clips/A1 --upload --profile main
+  python stitch.py clips/A2
+  python stitch.py clips/A2 --trim-sec 4.0
+  python stitch.py clips/A2 --audio-mode mix --upload --profile main
 """
 
 import argparse
@@ -60,9 +61,17 @@ def find_numbered_clips(folder: str) -> list[str]:
     return [path for _, path in matched]
 
 
-def build_ffmpeg_cmd(clips: list[str], output: str, external_audio: str | None, audio_mode: str) -> list[str]:
+def build_ffmpeg_cmd(
+    clips: list[str],
+    output: str,
+    external_audio: str | None,
+    audio_mode: str,
+    trim_sec: float | None,
+) -> list[str]:
     cmd = ["ffmpeg", "-y"]
     for c in clips:
+        if trim_sec and trim_sec > 0:
+            cmd.extend(["-t", f"{trim_sec:.3f}"])
         cmd.extend(["-i", c])
 
     use_ext = bool(external_audio and os.path.exists(external_audio) and audio_mode in ("replace", "mix"))
@@ -86,6 +95,8 @@ def build_ffmpeg_cmd(clips: list[str], output: str, external_audio: str | None, 
                 )
             else:
                 dur = get_video_duration(c)
+                if trim_sec and trim_sec > 0:
+                    dur = min(dur, trim_sec)
                 filter_parts.append(
                     f"anullsrc=r=48000:cl=stereo:d={dur:.3f}[a{i}]"
                 )
@@ -157,7 +168,13 @@ def build_uploader_cmd(video_path: str, meta: dict, profile: str, privacy: str) 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stitch numbered Flow clips into a 9:16 Short.")
-    parser.add_argument("folder", help="片段資料夾路徑，例如 clips/A1")
+    parser.add_argument("folder", help="片段資料夾路徑，例如 clips/A2")
+    parser.add_argument(
+        "--trim-sec",
+        type=float,
+        default=None,
+        help="每段只取前幾秒做快剪 (未指定時自動讀 scripts/<ID>.json 的 clip_trim_sec)",
+    )
     parser.add_argument(
         "--audio-mode",
         choices=("native", "mix", "replace"),
@@ -174,15 +191,17 @@ def main() -> None:
         print(f"錯誤: 在 {args.folder} 找不到 1.mp4, 2.mp4... 片段", file=sys.stderr)
         sys.exit(1)
 
+    clip_id = os.path.basename(os.path.normpath(args.folder))
+    meta = load_upload_meta(clip_id)
+    trim_sec = args.trim_sec if args.trim_sec is not None else meta.get("clip_trim_sec")
+
     external_audio = os.path.join(args.folder, "audio.mp3")
     output = os.path.join(args.folder, "final_short.mp4")
 
-    cmd = build_ffmpeg_cmd(clips, output, external_audio, args.audio_mode)
+    cmd = build_ffmpeg_cmd(clips, output, external_audio, args.audio_mode, trim_sec)
     subprocess.run(cmd, check=True)
-    print(f"完成合成: {output} (片段數={len(clips)}, 音軌模式={args.audio_mode})")
+    print(f"完成合成: {output} (片段數={len(clips)}, 每段裁切={trim_sec or '完整'}, 音軌模式={args.audio_mode})")
 
-    clip_id = os.path.basename(os.path.normpath(args.folder))
-    meta = load_upload_meta(clip_id)
     upload_cmd = build_uploader_cmd(output, meta, args.profile, args.privacy)
     print("上傳指令:")
     print(" ".join(subprocess.list2cmdline([arg]) for arg in upload_cmd))
