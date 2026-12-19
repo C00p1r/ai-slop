@@ -1,41 +1,40 @@
 {
-  "id": "A2",
-  "theme": "重口味酥脆起司瀑布",
+  "id": "A1",
+  "theme": "微縮廚房",
   "budget_credits_cap": 35,
   "video_model": "veo-lite",
   "estimated_credits_per_shot": 10,
   "image_model": "nano2",
   "aspect": "9:16",
-  "title": "would you eat this? #asmr #cooking #shorts",
-  "description": "Ultra-crispy golden fried chicken katsu stuffed with molten cheese and drizzled with glistening hot honey. Pure crunch ASMR, no talking.\n\n#asmr #cooking #shorts #crispy #cheesepull #foodporn",
+  "title": "Tiny Kitchen Egg Toast ASMR 🍳 #shorts #miniaturecooking #asmr",
+  "description": "Miniaturized cast-iron skillet, tiny butter cube, and crispy egg toast under warm tungsten light. Pure ASMR cooking sounds, no talking.\n\n#shorts #miniaturecooking #asmr #tinyfood #satisfying",
   "tags": [
     "shorts",
+    "miniature cooking",
+    "tiny kitchen",
     "asmr",
-    "cooking",
-    "foodporn",
-    "crispy chicken",
-    "cheese pull",
-    "would you eat this",
-    "hot honey"
+    "satisfying",
+    "tiny food",
+    "cozy"
   ],
   "shots": [
     {
       "index": 1,
-      "role": "0-4s 成品牽絲鉤子 (Hook First)",
-      "image_prompt": "Vertical 9:16 realistic overhead 45-degree food photography, hands wearing matte black nitrile gloves holding a freshly sliced ultra-crispy golden fried chicken katsu right over a dark end-grain butcher block cutting board, thick gooey melted cheddar and mozzarella cheese oozing from the center, food fills 65 percent of frame, crisp natural side lighting, glistening oil sheen, crunchy panko crust texture, minimal bokeh, candid smartphone camera look, no text, no watermark",
-      "video_prompt": "Close-up realistic handheld shot, hands in matte black nitrile gloves slowly pull the two halves of the ultra-crispy fried chicken katsu apart, thick molten mozzarella and cheddar cheese stretching dramatically between them, steam rising, crisp crunchy breading flakes falling onto the dark wood cutting board, natural side lighting, sharp crunching and gooey cheese pull ASMR sound, no dialogue, no music"
+      "role": "0-4s 極近特寫鉤子",
+      "image_prompt": "Vertical 9:16 macro photography of a miniature cast-iron skillet on a tiny wooden stove, a minuscule golden cube of butter resting in the center, warm tungsten indoor lighting, shallow depth of field, soft rim light, ultra-detailed realistic texture, cozy studio aesthetic, no text, no watermark",
+      "video_prompt": "Extreme macro close-up, the tiny cube of butter slowly melts and sizzles across the miniature cast-iron skillet, tiny glistening bubbles forming, subtle steam rising, steady tripod camera, warm tungsten glow, crisp sizzling ASMR atmosphere, no dialogue, no music"
     },
     {
       "index": 2,
-      "role": "4-8s 破壞性高潮動作 (起司瀑布 + 辣蜜醬)",
-      "image_prompt": "Vertical 9:16 realistic overhead macro food photography, a shiny metal fork resting directly on top of a thick golden crispy chicken cutlet blanketed in bubbling melted cheddar cheese on a white speckled plate over a dark end-grain butcher block cutting board, glistening amber hot honey glaze catching highlights, crisp natural lighting, minimal bokeh, raw authentic cooking reel aesthetic, no text, no watermark",
-      "video_prompt": "Steady close-up shot, the metal fork presses firmly straight down into the ultra-crispy cheese-covered fried chicken cutlet, cracking audibly through the crunchy golden crust while thick melted cheese squishes out to the sides and glossy hot honey drips over the edges, natural crisp lighting, intense loud crunch ASMR audio, no dialogue, no music"
+      "role": "4-10s 中景核心動作",
+      "image_prompt": "Vertical 9:16 close-up shot of a miniature kitchen countertop with a tiny heated cast-iron skillet and melted butter, a delicate hand using miniature tweezers holding a tiny quail-egg sized fried egg above the pan, warm golden hour kitchen lighting, shallow depth of field, soft rim light, photorealistic macro texture, no text, no watermark",
+      "video_prompt": "Medium macro shot, a pair of delicate fingers gently places the miniature egg into the sizzling skillet with melted butter, the egg white sets quickly with crisp golden edges, gentle steam curling upward, warm cozy tungsten light, subtle camera push-in, pure cooking ASMR, no dialogue, no music"
     },
     {
       "index": 3,
-      "role": "8-12s 貼臉咬感收尾",
-      "image_prompt": "Vertical 9:16 realistic close-up food photography, a hand wearing matte black nitrile gloves holding up a steaming crispy golden chicken bite dripping with melted orange cheese and glossy red-amber hot honey sauce right toward the camera lens, dark end-grain butcher block cutting board visible below, high-contrast natural lighting, glistening oil sheen, razor sharp crispy texture, minimal bokeh, authentic smartphone food reel look, no text, no watermark",
-      "video_prompt": "Close-up shot, the hand in matte black nitrile gloves gently rotates the steaming crispy fried chicken bite closer to the camera so the glossy hot honey and melted cheese catch the light and slowly drip off the crunchy edge, natural crisp indoor lighting, subtle sizzling drip ASMR sound, no dialogue, no music"
+      "role": "10-15s 特寫收尾與循環",
+      "image_prompt": "Vertical 9:16 macro food photography of a miniature crispy sunny-side-up egg resting on a tiny golden toasted bread slice on a ceramic saucer, wooden kitchen table, warm tungsten lighting, shallow depth of field, soft rim light, realistic breadcrumb and yolk texture, cozy aesthetic, no text, no watermark",
+      "video_prompt": "Macro close-up, a tiny wooden knife gently slices into the miniature crispy egg yolk, rich golden yolk slowly oozing over the tiny toast, warm tungsten glow, soft rim light, smooth slow motion feel, crisp gentle slicing ASMR sound, no dialogue, no music"
     }
   ]
 }
