@@ -1,41 +1,60 @@
 {
   "id": "A2",
-  "theme": "酥炸千層麵塊（固定90°頂拍＋深鍋油炸）",
-  "budget_credits_cap": 35,
+  "theme": "黑芝麻抹茶熔岩方磚（6鏡商用廚房快剪）",
+  "budget_credits_cap": 60,
   "video_model": "veo-lite",
   "estimated_credits_per_shot": 10,
   "image_model": "nano2",
   "aspect": "9:16",
-  "title": "would you eat deep-fried lasagna? #asmr #cooking #shorts",
-  "description": "Chilled square lasagna block coated in coarse jagged Panko breadcrumbs, deep-fried in a heavy steel pot until crisp and blistered, then sliced open overhead. Pure cooking ASMR, no talking.\n\n#asmr #cooking #shorts #friedlasagna #crispy #cheesepull",
+  "clip_trim_sec": 4,
+  "title": "would you eat this black sesame matcha brick? #asmr #baking #shorts",
+  "description": "High-volume black sesame seeds, vivid emerald matcha powder, a bowl full of golden egg yolks, and a gooey dual-lava cross-section. Pure commercial kitchen ASMR, no talking.\n\n#asmr #baking #shorts #matcha #blacksesame #lavacake",
   "tags": [
     "shorts",
     "asmr",
-    "cooking",
-    "fried lasagna",
-    "crispy",
-    "cheese pull",
-    "deep fried",
+    "baking",
+    "black sesame",
+    "matcha",
+    "lava cake",
+    "japanese dessert",
     "would you eat this"
   ],
   "shots": [
     {
       "index": 1,
-      "role": "0-4s 裹粗粉（90°正上方固定鏡位）",
-      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph directly overhead, dark end-grain butcher block cutting board filling the background, a rectangular stainless steel breading tray holding coarse uneven jagged Panko breadcrumbs with stray crumbs scattered on the wood, hands wearing matte black nitrile gloves resting on a thick chilled square-cut layered lasagna block with visible pasta sheets, red meat sauce, and white mozzarella edges, irregular sharp-cornered square shape NOT round NOT smooth, flat natural overhead kitchen lighting, sharp edge-to-edge focus, raw unedited cooking video frame, no text, no watermark",
-      "video_prompt": "Strict 90-degree top-down locked static tripod camera, zero camera movement, no angle change, hands in matte black nitrile gloves firmly press and coat the thick irregular square lasagna block in coarse jagged Panko breadcrumbs inside the stainless steel tray, uneven flaky crumbs sticking across every craggy corner and edge while stray crumbs scatter slightly on the dark wood board, flat natural overhead lighting, crisp dry rustling breading ASMR sound, no dialogue, no music"
+      "role": "0-4s 硬質撞擊鉤子（大量黑芝麻＋黑巧克力碎砸進不鏽鋼盆）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph looking straight down into a large scratched stainless steel mixing bowl on a stainless steel commercial kitchen prep counter, a heavy avalanche of roasted black sesame seeds and rough irregular dark chocolate chunks falling mid-air into the empty metal bowl, stray seeds scattered on the steel surface, flat bright neutral overhead kitchen lighting, sharp edge-to-edge focus, minimal depth of field blur, raw unedited commercial kitchen video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, a huge heavy pour of roasted black sesame seeds and irregular jagged dark chocolate chunks cascades rapidly into the empty scratched stainless steel mixing bowl, scattering densely across the metal bottom, flat bright neutral overhead lighting, loud crisp metallic clattering ASMR sound, no dialogue, no music"
     },
     {
       "index": 2,
-      "role": "4-8s 深鍋高溫油炸（90°正上方固定鏡位）",
-      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph looking straight down into a deep heavy-bottomed stainless steel stockpot filled with deep clear golden frying oil on a stovetop, a long-handled metal wire spider strainer held by a gloved hand in matte black nitrile lowering a thick rough irregular rectangular Panko-crusted lasagna block halfway into the deep oil, jagged uneven bumpy crust NOT round, vigorous fine frying bubbles circling the submerged edges, minor oil splatters around the dark stove rim, flat natural overhead kitchen lighting, sharp edge-to-edge focus, raw unedited cooking video frame, no text, no watermark",
-      "video_prompt": "Strict 90-degree top-down locked static tripod camera straight above the deep stainless steel pot, zero camera movement, no angle change, the metal wire spider strainer gently releases the thick irregular rectangular breaded lasagna block completely into the deep hot oil, immediately erupting into rapid sizzling golden bubbles as the jagged craggy Panko crust turns deep crispy golden-brown, light wisps of steam passing briefly across the pot, flat natural overhead lighting, loud steady deep-frying sizzle ASMR audio, no dialogue, no music"
+      "role": "4-8s 粉霧＋液體衝突（鮮綠抹茶粉＋冰白牛奶噴濺）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph straight above a large scratched stainless steel mixing bowl filled with glossy jet-black melted sesame chocolate batter on a stainless steel counter, a thick mound of vivid emerald green matcha powder piled across the center while a splash of cold white milk hits the powder creating a stark black green and white swirl, minor flour and powder smudges on the bowl rim, flat bright neutral overhead kitchen lighting, sharp edge-to-edge focus, minimal depth of field blur, raw unedited commercial kitchen video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, a thick stream of cold white milk pours directly onto the mound of vivid emerald green matcha powder sitting on glossy jet-black sesame batter inside the scratched stainless steel bowl, blooming outward into sharp black, emerald green, and white ripples with minor splashes on the metal rim, flat bright neutral overhead lighting, crisp liquid pouring and splash ASMR audio, no dialogue, no music"
     },
     {
       "index": 3,
-      "role": "8-12s 一刀切開與拉絲（90°正上方固定鏡位）",
-      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph directly overhead, the exact same dark end-grain butcher block cutting board filling the background, one freshly deep-fried thick rectangular lasagna block centered in the frame with rough irregular jagged blistered golden-brown Panko crust and crunchy shards, scattered crumbs on the wood, small white ramekin of red marinara sauce in the upper corner, matte black nitrile gloved hands holding a clean stainless steel chef knife poised directly across the middle of the block, NOT round NOT smooth, flat natural overhead kitchen lighting, sharp edge-to-edge focus, raw unedited cooking video frame, no text, no watermark",
-      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, the stainless steel chef knife presses firmly straight down through the center of the irregular jagged golden-brown fried lasagna block with a loud crisp shattering crunch, then matte black nitrile gloved hands slowly pull the two rough rectangular halves apart horizontally revealing steaming distinct pasta sheets, red meat sauce, and thick melted mozzarella cheese stretching cleanly between the halves, flat natural overhead lighting, crisp crunchy slice and soft cheese stretch ASMR audio, no dialogue, no music"
+      "role": "8-12s 誇張蛋黃奇觀（整盆 18 顆亮橘蛋黃）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph looking straight down into a large scratched stainless steel mixing bowl packed tightly with about eighteen glistening bright orange raw egg yolks floating closely together in clear egg white, two bare hands poised right above the bowl holding a cracked brown eggshell dripping one more egg straight down into the center, stainless steel commercial kitchen counter visible around the rim, flat bright neutral overhead kitchen lighting, sharp edge-to-edge focus, minimal depth of field blur, raw unedited commercial kitchen video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, two hands crack open a brown eggshell right above the scratched stainless steel bowl packed with eighteen bright orange egg yolks, the fresh yolk plopping cleanly into the crowded golden pool creating subtle glossy ripples, flat bright neutral overhead lighting, crisp eggshell crack and wet plop ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 4,
+      "role": "12-16s 大動作翻拌轉化（不鏽鋼打蛋器拌出漆黑亮面糊）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph straight above a large scratched stainless steel mixing bowl filled with thick glossy jet-black sesame batter streaked with swirling emerald green matcha ribbons, a large stainless steel balloon whisk gripped by a hand mid-stir pressing through the dense glossy mixture, thick batter clinging to the steel wires and rim, flat bright neutral overhead kitchen lighting, sharp edge-to-edge focus, minimal depth of field blur, raw unedited commercial kitchen video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, the stainless steel balloon whisk stirs vigorously in wide smooth circles through the heavy glossy jet-black sesame batter inside the metal bowl, folding the vivid green matcha streaks into thick velvety ribbons, scraping gently against the steel wall, flat bright neutral overhead lighting, rich wet whisking and metallic bowl scrape ASMR audio, no dialogue, no music"
+    },
+    {
+      "index": 5,
+      "role": "16-20s 雙色堆疊懸念（方形烤模分層倒糊）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph looking straight down at a parchment-lined square metal baking pan on a stainless steel commercial kitchen counter, half filled with dense glossy jet-black sesame cake batter and half poured with vivid emerald green matcha batter forming a sharp geometric contrast down the middle, rough uneven toasted black and white sesame crumble sprinkled along the outer edges, stray sesame seeds on the parchment paper, flat bright neutral overhead kitchen lighting, sharp edge-to-edge focus, minimal depth of field blur, raw unedited commercial kitchen video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, thick glossy emerald green matcha batter pours steadily into the center cavity of the jet-black sesame batter inside the square parchment-lined metal pan, then a handful of irregular roasted black and white sesame crumble scatters unevenly across the top surface, flat bright neutral overhead lighting, soft thick pouring and crisp dry sprinkle ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 6,
+      "role": "20-24s 破壞性爆漿收尾（深色木砧板一刀切開雙色熔岩）",
+      "image_prompt": "Vertical 9:16 strict 90-degree top-down bird's-eye flat-lay photograph directly overhead, dark end-grain butcher block cutting board filling the background, one freshly baked rustic irregular-edged square black sesame and matcha cake brick centered in the frame, rough cracked dark brown-black crust dotted with uneven roasted black and white sesame seeds, stray crumbs on the wood, matte black nitrile gloved hand holding a clean stainless steel chef knife poised straight across the middle of the brick ready to slice, flat bright neutral overhead kitchen lighting, sharp edge-to-edge focus, minimal depth of field blur, raw unedited cooking video frame, no text, no watermark",
+      "video_prompt": "Strict 90-degree top-down locked static tripod camera directly overhead, zero camera movement, no angle change, the stainless steel chef knife presses cleanly straight down through the center of the rustic black sesame matcha brick, cracking the uneven crusty top, then matte black nitrile gloved hands slide the two halves slightly apart revealing vivid emerald green matcha molten lava and glossy jet-black sesame paste oozing smoothly together onto the dark wood cutting board, flat bright neutral overhead lighting, crisp crust crack and soft gooey ooze ASMR audio, no dialogue, no music"
     }
   ]
 }
