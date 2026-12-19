@@ -1,0 +1,79 @@
+{
+  "id": "A2_v2",
+  "theme": "黑芝麻抹茶熔岩方磚（參考 gateau_grid_16 實拍構圖 + 13.5s 硬切節奏）",
+  "budget_credits_cap": 60,
+  "video_model": "veo-lite",
+  "estimated_credits_per_shot": 10,
+  "image_model": "nano2",
+  "aspect": "9:16",
+  "transition": "hard_cut",
+  "audio_crossfade_ms": 30,
+  "title": "would you eat this black sesame matcha brick? #asmr #baking #shorts",
+  "description": "Japanese bakery style matcha and black sesame gateau brick made with bold pours, glossy batter ribbons, orange egg yolks, and cloud-white meringue. Pure kitchen ASMR, no talking.\n\n#asmr #baking #shorts #matcha #blacksesame #japanesedessert",
+  "tags": [
+    "shorts",
+    "asmr",
+    "baking",
+    "matcha",
+    "black sesame",
+    "gateau chocolat",
+    "japanese dessert",
+    "would you eat this"
+  ],
+  "shots": [
+    {
+      "index": 1,
+      "role": "0.0-2.0s 垂直傾倒鉤子（大塊黑巧克力＋烤黑芝麻倒進不鏽鋼盆）",
+      "trim_start_sec": 0.3,
+      "trim_sec": 2.0,
+      "speed_factor": 1.0,
+      "image_prompt": "Vertical 9:16 natural 60-degree high-angle chef POV smartphone photograph looking down into a large brushed scratched stainless steel mixing bowl on a shiny stainless steel commercial kitchen prep table, a baker wearing a dark charcoal apron and matte black nitrile gloves visible at the top edge pouring a heavy thick cascade of irregular dark chocolate chunks and roasted black sesame seeds mid-air down into the bowl, slight stray seeds on the table, cool bright neutral fluorescent commercial kitchen lighting, sharp focus across the bowl, raw unedited Japanese bakery Shorts frame, no text, no watermark",
+      "video_prompt": "Locked static 60-degree high-angle chef POV camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse, a heavy cascade of irregular dark chocolate chunks and roasted black sesame seeds pours briskly straight down into the large scratched stainless steel mixing bowl, bouncing and scattering loudly across the bare steel bottom, bright cool neutral commercial kitchen lighting, crisp metallic clattering ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 2,
+      "role": "2.0-4.2s 鮮綠抹茶粉瀑布（抹茶粉豪邁倒進亮面融化奶油基底）",
+      "trim_start_sec": 0.3,
+      "trim_sec": 2.2,
+      "speed_factor": 1.0,
+      "image_prompt": "Vertical 9:16 natural 60-degree high-angle chef POV smartphone photograph looking down into a large scratched stainless steel mixing bowl holding glistening melted golden butter and swirled jet-black sesame paste, another stainless steel bowl tilted at the top edge pouring a dense vertical green waterfall of vivid Uji matcha powder straight down onto the glossy surface, powdery green dust clouding lightly around the rim, dark apron edge visible at the top, cool bright neutral commercial kitchen lighting, sharp edge-to-edge focus, raw unedited Japanese bakery Shorts frame, no text, no watermark",
+      "video_prompt": "Locked static 60-degree high-angle chef POV camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, no time-lapse, a dense heavy avalanche of vivid emerald green matcha powder pours rapidly and continuously from the upper tilted steel bowl straight onto the glossy yellow butter and black sesame base, piling high into a vibrant green mound with soft puffs of dry powder settling naturally, cool neutral kitchen lighting, soft dusty pouring ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 3,
+      "role": "4.2-6.6s 絲帶滴落（特寫濃稠墨綠抹茶醬多股拉絲滴落）",
+      "trim_start_sec": 0.4,
+      "trim_sec": 2.4,
+      "speed_factor": 1.0,
+      "image_prompt": "Vertical 9:16 tight close-up natural slightly angled overhead smartphone photograph filling the frame with glossy deep emerald green matcha chocolate batter inside a stainless steel mixing bowl, a metal spatula lifted at the top edge trailing multiple thick shimmering glossy green ribbons dripping straight down into the silky rippled pool below, tiny air bubbles and swirl indentations where streams land, cool bright neutral commercial kitchen lighting, crisp realistic specular highlights, raw unedited Japanese bakery Shorts frame, no text, no watermark",
+      "video_prompt": "Steady tight close-up camera, zero camera drift, real-time normal speed, natural viscous gravity flow, not dreamy slow motion, thick glossy deep emerald green matcha chocolate batter drips continuously in multiple heavy shimmering ribbons from the raised edge straight down into the silky green pool below, forming smooth concentric ripples and glossy folds as it settles, cool bright neutral kitchen lighting, soft silky viscous dripping ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 4,
+      "role": "6.6-8.3s 黑手套打滿整盆蛋黃（7-8 顆亮橘蛋黃）",
+      "trim_start_sec": 0.3,
+      "trim_sec": 1.7,
+      "speed_factor": 1.0,
+      "image_prompt": "Vertical 9:16 natural 60-degree high-angle chef POV smartphone photograph looking down into a large scratched stainless steel mixing bowl on a stainless steel table already holding seven glistening bright orange raw egg yolks in clear egg white, hands wearing matte black nitrile gloves cracking open a brown eggshell right over the center with one fresh bright orange yolk suspended mid-drop, black apron and dark watch strap visible near the wrist, cool bright neutral fluorescent commercial kitchen lighting, sharp focus, raw unedited Japanese bakery Shorts frame, no text, no watermark",
+      "video_prompt": "Locked static 60-degree high-angle chef POV camera, zero camera drift, real-time normal speed, natural gravity-driven physics, no slow motion, hands in matte black nitrile gloves make a quick natural eggshell crack straight above the stainless steel bowl already containing seven glistening bright orange yolks, the fresh egg yolk dropping briskly into the golden pool with crisp delicate ripples in the egg white, cool bright neutral kitchen lighting, crisp eggshell crack and wet plop ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 5,
+      "role": "8.3-10.5s 雲朵蛋白霜＋篩抹茶粉（深綠池×雪白蛋白霜×亮綠粉）",
+      "trim_start_sec": 0.3,
+      "trim_sec": 2.2,
+      "speed_factor": 1.0,
+      "image_prompt": "Vertical 9:16 natural 60-degree high-angle chef POV smartphone photograph looking down into a large scratched stainless steel mixing bowl filled with smooth deep emerald green matcha batter, a huge glossy mound of fluffy snow-white whipped meringue piled in the center while a matte black nitrile gloved hand holds a fine metal mesh strainer dusting bright vivid green matcha powder across the white meringue peaks, slight green powder on the stainless rim and table, cool bright neutral commercial kitchen lighting, sharp focus, raw unedited Japanese bakery Shorts frame, no text, no watermark",
+      "video_prompt": "Locked static 60-degree high-angle chef POV camera, zero camera drift, real-time normal speed, no slow motion, the matte black nitrile gloved hand makes 2 to 3 quick rhythmic wrist taps on the fine metal mesh strainer above the mound of fluffy snow-white meringue floating in deep emerald green matcha batter, dusting the white peaks evenly in a fine coating of bright green matcha powder, cool bright neutral commercial kitchen lighting, soft rhythmic tapping and gentle sifting ASMR sound, no dialogue, no music"
+    },
+    {
+      "index": 6,
+      "role": "10.5-13.5s 烘焙方磚切開收尾（自然木砧板一刀切開）",
+      "trim_start_sec": 0.4,
+      "trim_sec": 3.0,
+      "speed_factor": 1.0,
+      "image_prompt": "Vertical 9:16 natural 60-degree high-angle chef POV smartphone photograph looking down at a natural striped wooden cutting board resting on a stainless steel commercial kitchen table, one freshly baked rectangular vivid green matcha and dark black sesame gateau brick centered horizontally with slight natural crust cracks and scattered sesame crumbs, a long shiny stainless steel chef knife resting straight across the middle ready to slice cleanly down, stainless kitchen counter edge visible behind, cool bright neutral commercial kitchen lighting, sharp edge-to-edge focus, raw unedited Japanese bakery Shorts frame, no text, no watermark",
+      "video_prompt": "Locked static 60-degree high-angle chef POV camera, zero camera drift, real-time normal speed, no slow motion, the long stainless steel chef knife presses steadily and firmly straight down through the center of the rectangular matcha black sesame gateau brick on the wooden cutting board, revealing a dense vivid green cross-section with a glossy dark black sesame lava seam oozing subtly outward as the blade parts the loaf, brief natural settle, cool bright neutral commercial kitchen lighting, crisp soft slicing ASMR sound, no dialogue, no music"
+    }
+  ]
+}

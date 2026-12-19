@@ -3,7 +3,7 @@
     "id": "A1",
     "theme": "微縮廚房",
     "status": "planned",
-    "flow_credits_used": 0,
+    "flow_credits_used": 30,
     "publish_date": "",
     "video_id": "",
     "metrics_48h": {
@@ -14,5 +14,37 @@
       "comments": null
     },
     "human_note": ""
+  },
+  {
+    "id": "A2",
+    "theme": "黑芝麻抹茶熔岩方磚",
+    "status": "in_progress",
+    "flow_credits_used": 30,
+    "publish_date": "",
+    "video_id": "",
+    "metrics_48h": {
+      "views": null,
+      "viewed_vs_swiped_pct": null,
+      "avg_view_pct": null,
+      "likes": null,
+      "comments": null
+    },
+    "human_note": "v3.0 商用不鏽鋼廚房 + 90度固定頂拍 + 6鏡快剪 (已完成 1..3.mp4，待補 4..6)"
+  },
+  {
+    "id": "A2_v2",
+    "theme": "黑芝麻抹茶熔岩方磚（7鏡純BGM版）",
+    "status": "uploaded_private",
+    "flow_credits_used": 90,
+    "publish_date": "2026-12-19",
+    "video_id": "i5FPdvQXtE0",
+    "metrics_48h": {
+      "views": null,
+      "viewed_vs_swiped_pct": null,
+      "avg_view_pct": null,
+      "likes": null,
+      "comments": null
+    },
+    "human_note": "7鏡無瑕疵（移除打蛋鏡），改配純 BGM (assests/森の小さなレストラン.m4a, -14 LUFS + 1.2s 淡出)，結尾 0.7x 展示與 0.5s 淡出。已上傳私人影片，待 Studio 確認 Content ID / BGM 狀態後轉公開。"
   }
 ]
